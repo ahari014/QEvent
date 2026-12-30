@@ -3,22 +3,26 @@
 import Tag from "./Tag";
 import Link from "next/link";
 
-const EventCard = ({ eventData }) => {
+const EventCard = ({ eventData, compact = false }) => {
   return (
-    <div className="hover-inverse w-[30%] h-fit group transform transition-transform duration-400 hover:scale-110 hover:bg-gradient-to-r hover:from-orange-200 hover:to-white text-dark m-4 border-slate-400 border rounded-md px-8 py-2.5">
+    <div
+      className={`hover-inverse ${
+        compact ? "w-full max-w-md m-0 px-4" : "w-[30%] m-4 px-8"
+      } h-fit group transform transition-transform duration-400 hover:scale-105 hover:bg-gradient-to-r hover:from-orange-200 hover:to-white text-dark border-slate-400 border rounded-md py-2.5`}
+    >
       <Link
-        href={`#`}
-        className="rounded-md text-dark flex-shrink-0 scroll-snap-card p-4"
+        href={`/events/${eventData.id}`}
+        className="block rounded-md text-dark flex-shrink-0 scroll-snap-card p-4"
       >
         <div>
           <img
             className="w-full  mb-3 group-hover:filter-none shadow-lg m-auto "
             src={eventData.image}
-            alt="Bonnie image"
+            alt={eventData.name}
           />
           <div className="flex gap-2 items-center">
             {eventData.tags.map((tag) => (
-              <Tag text={tag} key={tag} />
+              <Tag text={tag} key={tag} clickable={false} />
             ))}
           </div>
           <p className="mt-5 mb-10">
